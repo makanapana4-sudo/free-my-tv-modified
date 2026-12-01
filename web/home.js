@@ -66,6 +66,21 @@
     stage.style.webkitTransform = stage.style.transform = s === 1 ? '' : 'scale(' + s + ')';
   }
 
+  function atlasText(en, sv) { return I18N.lang === 'sv' ? sv : en; }
+
+  function applyAtlas() {
+    if (CONFIG.atlas !== true) return;
+    var style = Prefs.atlasStyle();
+    setClass(body, 'atlas-enabled', true);
+    setClass(body, 'atlas-aurora', style === 'aurora');
+    setClass(body, 'atlas-ocean', style === 'ocean');
+    setClass(body, 'atlas-styled', style !== 'original');
+    setClass(body, 'atlas-reduced-motion', !Prefs.atlasMotion());
+    setClass(body, 'atlas-static-background', !Prefs.atlasArtwork());
+    document.title = 'Atlas TV';
+    $('title').textContent = 'Atlas TV';
+  }
+
   // MARK: - Right to left
 
   // In a right-to-left language (Arabic) the screen is mirrored: x is the distance from the start edge, which is the
@@ -483,7 +498,7 @@
   var TAB_KIND = [null, 'movie', 'tv'];
 
   function renderTop() {
-    $('title').textContent = tr('For You');
+    $('title').textContent = CONFIG.atlas === true ? 'Atlas TV' : tr('For You');
     var tabs = $('tabs');
     tabs.innerHTML = '';
     var names = [tr('Explore'), tr('Movies'), tr('Shows')];
@@ -920,6 +935,17 @@
       {label: tr('Quotes widget'), toggle: Prefs.quotes(),
         step: function () { Prefs.set('quotes', !Prefs.quotes()); Data.settingsChanged(); }}
     ];
+    if (CONFIG.atlas === true) {
+      var style = Prefs.atlasStyle();
+      rows.splice(3, 0,
+        {label: atlasText('Appearance', 'Utseende'),
+          value: style === 'original' ? atlasText('Original', 'Original') : style === 'ocean' ? 'Ocean' : 'Aurora',
+          step: function (d) { cycle('atlasStyle', ['aurora', 'ocean', 'original'], style, d); applyAtlas(); }},
+        {label: atlasText('Animations', 'Animationer'), toggle: Prefs.atlasMotion(),
+          step: function () { Prefs.set('atlasMotion', !Prefs.atlasMotion()); applyAtlas(); }},
+        {label: atlasText('Movie artwork background', 'Filmbilder som bakgrund'), toggle: Prefs.atlasArtwork(),
+          step: function () { Prefs.set('atlasArtwork', !Prefs.atlasArtwork()); applyAtlas(); }});
+    }
     var names = ['Bitcoin', 'Ethereum', 'Solana', tr('Dollar')];
     var count = Data.currency === 'BRL' ? 4 : 3;
     for (var i = 0; i < count; i++) {
@@ -1992,6 +2018,7 @@
   I18N.set(Prefs.language());
   direction();
   I18N.setClock(Prefs.clockFormat());
+  applyAtlas();
   checkNight();   // now, from the last forecast: not after the TV lists its apps, with the day look until then
   // LG's screensaver waits only when ours will show: not under a sheet (ours waits there), and not without photos.
   TV.holdScreenSaver(function () { return !sheetOpen() && (saverMode() === 'clock' || saverPhotos().length > 0); });

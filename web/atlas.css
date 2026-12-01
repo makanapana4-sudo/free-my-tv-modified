@@ -1,0 +1,60 @@
+.atlas-enabled.no-key #title { visibility: visible; }
+.atlas-styled #title { font-weight: 700; letter-spacing: -0.035em; }
+.atlas-styled #sky .day {
+  background: linear-gradient(135deg, #f3f5fc 0%, #dfe5f5 54%, #e8dfef 100%);
+}
+.atlas-styled #sky .night {
+  background: radial-gradient(ellipse at 18% 0%, #26345b 0%, #161a2e 46%, #0c101c 100%);
+}
+.atlas-ocean #sky .day {
+  background: linear-gradient(135deg, #eaf6f8 0%, #cbdfe8 56%, #e6f0ed 100%);
+}
+.atlas-ocean #sky .night {
+  background: radial-gradient(ellipse at 18% 0%, #184653 0%, #112936 46%, #0a1620 100%);
+}
+.atlas-styled #sky .veil { background: rgba(235, 239, 249, 0.62); }
+.atlas-styled.night #sky .veil { background: rgba(11, 15, 27, 0.54); }
+.atlas-styled #platter, .atlas-styled .glass {
+  background: linear-gradient(155deg, rgba(255,255,255,0.84), rgba(255,255,255,0.44));
+  box-shadow: 0 12px 32px rgba(27,39,66,0.14), inset 0 2px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(255,255,255,0.6);
+}
+.atlas-styled.night #platter, .atlas-styled.night .glass {
+  background: linear-gradient(155deg, rgba(85,101,140,0.36), rgba(19,26,43,0.72));
+  box-shadow: 0 14px 32px rgba(0,0,0,0.25), inset 0 2px 0 rgba(255,255,255,0.17), inset 0 0 0 1px rgba(255,255,255,0.12);
+}
+.atlas-styled #platter { border-radius: 48px; }
+.atlas-styled .tile, .atlas-styled .cell .face { border-radius: 28px; }
+.atlas-styled .card .img { border-radius: 30px; }
+.atlas-styled .tile.focus, .atlas-styled .card.focus .img, .atlas-styled .cell.focus .face {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+.atlas-styled .tile.focus { -webkit-transform: scale(1.12); transform: scale(1.12); }
+.atlas-styled .round.focus, .atlas-styled .tab.focus, .atlas-styled .key.focus { background: #e7eeff; color: #17233f; }
+.atlas-ocean .round.focus, .atlas-ocean .tab.focus, .atlas-ocean .key.focus { background: #dbf6f5; color: #12363e; }
+.atlas-styled .sheet { background: rgba(8,12,22,0.76); }
+.atlas-styled #settings .box, .atlas-styled #shelfedit .box, .atlas-styled #langpick .box,
+.atlas-styled #citypick .box, .atlas-styled #keypick .box, .atlas-styled #about .box {
+  border-radius: 32px;
+  background: linear-gradient(155deg, #29344d, #131b2b);
+  box-shadow: 0 18px 48px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(255,255,255,0.13);
+}
+.atlas-ocean #settings .box, .atlas-ocean #shelfedit .box, .atlas-ocean #langpick .box,
+.atlas-ocean #citypick .box, .atlas-ocean #keypick .box, .atlas-ocean #about .box {
+  background: linear-gradient(155deg, #254751, #112631);
+}
+.atlas-styled .box .row.focus {
+  background: rgba(153,183,255,0.22);
+  box-shadow: inset 0 0 0 2px rgba(191,211,255,0.58);
+}
+.atlas-ocean .box .row.focus {
+  background: rgba(112,225,222,0.15);
+  box-shadow: inset 0 0 0 2px rgba(154,236,230,0.52);
+}
+.atlas-static-background #sky canvas, .atlas-static-background #sky .veil { visibility: hidden; }
+.atlas-reduced-motion #stage, .atlas-reduced-motion #stage * {
+  -webkit-transition: none !important;
+  transition: none !important;
+  -webkit-animation: none !important;
+  animation: none !important;
+}

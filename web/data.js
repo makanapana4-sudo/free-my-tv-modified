@@ -68,6 +68,12 @@ var Prefs = (function () {
     language: function () { return pick('language', CONFIG.language || 'auto'); },
     temperature: function () { return pick('temperature', CONFIG.temperature || 'auto'); },
     theme: function () { return pick('theme', CONFIG.theme || 'auto'); },
+    atlasStyle: function () {
+      var style = pick('atlasStyle', 'aurora');
+      return style === 'ocean' || style === 'original' ? style : 'aurora';
+    },
+    atlasMotion: function () { return pick('atlasMotion', true) !== false; },
+    atlasArtwork: function () { return pick('atlasArtwork', true) !== false; },
     weather: function () { return pick('weather', true); },
     /** OK on the screensaver opens the title it shows, in its app; any other key only closes it (off by default). */
     saverWatch: function () { return pick('saverWatch', false) === true; },

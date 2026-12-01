@@ -76,5 +76,18 @@ expect(prefs({}, {homeButton: true}).homeReturns(), true, 'samsung_home_button f
 expect(prefs({homeReturns: false}, {homeButton: true}).homeReturns(), false, 'turned off on the TV');
 expect(prefs({homeReturns: 'yes'}).homeReturns(), false, 'not a boolean');
 
+expect(prefs({}).atlasStyle(), 'aurora', 'Atlas default appearance');
+expect(prefs({atlasStyle: 'ocean'}).atlasStyle(), 'ocean', 'Atlas ocean appearance');
+expect(prefs({atlasStyle: 'original'}).atlasStyle(), 'original', 'Atlas original appearance');
+expect(prefs({atlasStyle: 'invalid'}).atlasStyle(), 'aurora', 'Atlas invalid appearance falls back');
+expect(prefs({}).atlasMotion(), true, 'Atlas animations default');
+expect(prefs({atlasMotion: false}).atlasMotion(), false, 'Atlas reduced motion');
+expect(prefs({atlasMotion: 'off'}).atlasMotion(), true, 'Atlas invalid motion falls back');
+expect(prefs({}).atlasArtwork(), true, 'Atlas movie artwork default');
+expect(prefs({atlasArtwork: false}).atlasArtwork(), false, 'Atlas static background');
+var atlas = prefs({});
+atlas.set('atlasStyle', 'ocean');
+expect(atlas.atlasStyle(), 'ocean', 'Atlas appearance can be changed');
+
 if (failures) process.exit(1);
 console.log('WebPrefsTest: all checks passed.');
