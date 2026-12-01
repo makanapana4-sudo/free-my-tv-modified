@@ -108,7 +108,7 @@
     $('atlas-weather-range').textContent = w ? atlasText('High ', 'Högst ') + Data.degrees(w.max) + '  ·  ' + atlasText('Low ', 'Lägst ') + Data.degrees(w.min) : '';
     $('atlas-library-label').textContent = atlasText('YOUR LIBRARY', 'DITT BIBLIOTEK');
     $('atlas-app-count').textContent = I18N.digits(apps.length) + ' ' + atlasText('apps', 'appar');
-    $('atlas-library-hint').textContent = atlasText('Browse all apps from the shortcuts drawer', 'Visa alla appar via genvägar');
+    $('atlas-library-hint').textContent = atlasText('Press ↓ on the app dock for all apps', 'Tryck ↓ på appraden för alla appar');
     $('atlas-dock-title').textContent = atlasText('Your apps', 'Dina appar');
     $('atlas-footer').textContent = atlasText('↓  Shortcuts & all apps     ·     OK  Open     ·     Back  Return', '↓  Genvägar och alla appar     ·     OK  Öppna     ·     Tillbaka');
   }
@@ -683,8 +683,8 @@
   function renderShelf() {
     var modern = CONFIG.atlas === true && Prefs.atlasStyle() !== 'original';
     var n = Math.min(shelf.length, SHELF_VISIBLE), gap = modern ? 24 : 48, pad = modern ? 32 : 40;
-    // 16:9 tiles, as on Android: never taller than 126, and the glass keeps its bottom edge.
-    var tw = Math.min((modern ? 154 : 126) * 16 / 9, (1760 - Math.max(0, n - 1) * gap) / Math.max(1, n)), th = tw * 9 / 16;
+    // Keep the dock below the recommendation titles and preserve the original bottom edge.
+    var tw = Math.min((modern ? 140 : 126) * 16 / 9, (1760 - Math.max(0, n - 1) * gap) / Math.max(1, n)), th = tw * 9 / 16;
     var width = n * tw + Math.max(0, n - 1) * gap, left = (1920 - width) / 2;
     var platter = $('platter');
     platter.style.display = n ? '' : 'none';

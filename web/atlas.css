@@ -22,7 +22,8 @@
   background: linear-gradient(150deg,rgba(140,167,223,0.22),rgba(111,126,180,0.06) 52%,rgba(10,17,34,0.55));
   box-shadow: 0 18px 48px rgba(0,0,0,0.23),inset 0 2px 0 rgba(255,255,255,0.25),inset 0 0 0 1px rgba(212,225,255,0.20);
 }
-.atlas-styled.atlas-clear-glass #platter, .atlas-styled.atlas-clear-glass .glass, .atlas-styled.atlas-clear-glass .atlas-widget, .atlas-styled.atlas-clear-glass.no-picks #clock { background: linear-gradient(145deg,rgba(255,255,255,0.25),rgba(255,255,255,0.08)); }
+.atlas-styled.atlas-clear-glass #platter, .atlas-styled.atlas-clear-glass .glass, .atlas-styled.atlas-clear-glass .atlas-widget, .atlas-styled.atlas-clear-glass.no-picks #clock { background: linear-gradient(145deg,rgba(255,255,255,0.48),rgba(255,255,255,0.12)); }
+.atlas-styled.night.atlas-clear-glass #platter, .atlas-styled.night.atlas-clear-glass .glass, .atlas-styled.night.atlas-clear-glass .atlas-widget, .atlas-styled.night.atlas-clear-glass.no-picks #clock { background: linear-gradient(145deg,rgba(150,180,230,0.14),rgba(10,17,34,0.08)); }
 .atlas-styled.atlas-solid-glass #platter, .atlas-styled.atlas-solid-glass .glass, .atlas-styled.atlas-solid-glass .atlas-widget, .atlas-styled.atlas-solid-glass.no-picks #clock { background: #e8edf7; }
 .atlas-styled.night.atlas-solid-glass #platter, .atlas-styled.night.atlas-solid-glass .glass, .atlas-styled.night.atlas-solid-glass .atlas-widget, .atlas-styled.night.atlas-solid-glass.no-picks #clock { background: #222c40; }
 .atlas-styled .round { background: linear-gradient(145deg,rgba(255,255,255,0.9),rgba(255,255,255,0.35)); }
@@ -65,7 +66,7 @@
 .atlas-styled.rtl.no-picks #atlas-greeting { left: auto; right: 144px; }
 .atlas-styled.rtl.no-picks #atlas-widgets { left: 80px; }
 .atlas-styled.rtl #atlas-weather-icon { right: auto; left: 52px; }
-.atlas-styled #atlas-dock-heading { display: block; position: absolute; top: 774px; left: 80px; right: 80px; height: 36px; font-size: 26px; font-weight: 600; pointer-events: none; }
+.atlas-styled #atlas-dock-heading { display: block; position: absolute; top: 746px; left: 80px; right: 80px; height: 36px; font-size: 26px; font-weight: 600; pointer-events: none; }
 .atlas-styled:not(.no-picks) #atlas-dock-heading { display: none; }
 #atlas-dock-status { float: right; font-size: 21px; font-weight: 400; opacity: .65; }
 .rtl #atlas-dock-status { float: left; }
