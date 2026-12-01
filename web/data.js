@@ -70,10 +70,20 @@ var Prefs = (function () {
     theme: function () { return pick('theme', CONFIG.theme || 'auto'); },
     atlasStyle: function () {
       var style = pick('atlasStyle', 'aurora');
-      return style === 'ocean' || style === 'original' ? style : 'aurora';
+      return ['aurora', 'ocean', 'midnight', 'ember', 'original'].indexOf(style) >= 0 ? style : 'aurora';
     },
     atlasMotion: function () { return pick('atlasMotion', true) !== false; },
     atlasArtwork: function () { return pick('atlasArtwork', true) !== false; },
+    atlasGlass: function () {
+      var v = pick('atlasGlass', 'balanced');
+      return v === 'clear' || v === 'solid' ? v : 'balanced';
+    },
+    atlasDensity: function () {
+      var v = pick('atlasDensity', 'balanced');
+      return v === 'compact' || v === 'spacious' ? v : 'balanced';
+    },
+    atlasWidgets: function () { return pick('atlasWidgets', true) !== false; },
+    atlasHints: function () { return pick('atlasHints', true) !== false; },
     weather: function () { return pick('weather', true); },
     /** OK on the screensaver opens the title it shows, in its app; any other key only closes it (off by default). */
     saverWatch: function () { return pick('saverWatch', false) === true; },

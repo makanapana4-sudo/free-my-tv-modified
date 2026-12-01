@@ -89,5 +89,16 @@ var atlas = prefs({});
 atlas.set('atlasStyle', 'ocean');
 expect(atlas.atlasStyle(), 'ocean', 'Atlas appearance can be changed');
 
+expect(prefs({atlasStyle: 'midnight'}).atlasStyle(), 'midnight', 'Atlas midnight');
+expect(prefs({atlasStyle: 'ember'}).atlasStyle(), 'ember', 'Atlas ember');
+expect(prefs({}).atlasGlass(), 'balanced', 'Atlas glass default');
+expect(prefs({atlasGlass: 'clear'}).atlasGlass(), 'clear', 'Atlas clear glass');
+expect(prefs({atlasGlass: 'solid'}).atlasGlass(), 'solid', 'Atlas solid glass');
+expect(prefs({atlasGlass: 'wrong'}).atlasGlass(), 'balanced', 'Atlas glass fallback');
+expect(prefs({atlasDensity: 'compact'}).atlasDensity(), 'compact', 'Atlas compact dock');
+expect(prefs({atlasDensity: 'spacious'}).atlasDensity(), 'spacious', 'Atlas spacious dock');
+expect(prefs({atlasDensity: 5}).atlasDensity(), 'balanced', 'Atlas density fallback');
+expect(prefs({atlasWidgets: false}).atlasWidgets(), false, 'Atlas widgets disabled');
+expect(prefs({atlasHints: false}).atlasHints(), false, 'Atlas hints disabled');
 if (failures) process.exit(1);
 console.log('WebPrefsTest: all checks passed.');

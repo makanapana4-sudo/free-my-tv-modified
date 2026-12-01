@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="https://github.com/makanapana4-sudo/free-my-tv-modified" version="1.0.0" viewmodes="maximized">
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="https://github.com/makanapana4-sudo/free-my-tv-modified" version="1.1.0" viewmodes="maximized">
     <tizen:application id="AtlasTV001.AtlasTV" package="AtlasTV001" required_version="2.3"/>
     <name>Atlas TV</name>
     <author href="https://freemytv.io">Free My TV</author>

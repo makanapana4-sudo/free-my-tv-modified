@@ -33,3 +33,16 @@ When finished with PC installations, restore the Developer Mode Host PC IP to 12
 ## Checks
 
 Run `tools/check.sh web` in a suitable Bash environment. Existing Android, webOS and Tizen checks remain in the upstream workflow.
+
+## Version 1.1 — dashboard redesign
+
+Aurora, Ocean, Midnight and Ember appearances; original style remains available. The no-picks screen now shows a glass clock, local weather and app library summary without needing a TMDB key. Settings add glass finish, dock density, widgets, navigation hints, artwork and animation controls, plus an appearance-only reset. Preview keeps the full 16:9 interface centered, with dark letterboxing when needed. Existing Inter fonts are bundled, and gradients simulate glass without GPU-intensive backdrop blur. No new privileges or external services; Home interception stays off.
+
+For a local preview after downloading the updated branch:
+
+```cmd
+py -3 tizen/build.py --generic --preview
+py -3 -m http.server 8080 --bind 127.0.0.1 --directory out/tizen
+```
+
+Open http://localhost:8080 and use F11. The package is unsigned; verify signing and TV compatibility before installing.
