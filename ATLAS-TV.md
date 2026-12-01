@@ -46,3 +46,7 @@ py -3 -m http.server 8080 --bind 127.0.0.1 --directory out/tizen
 ```
 
 Open http://localhost:8080 and use F11. The package is unsigned; verify signing and TV compatibility before installing.
+
+## Version 1.2 — presets and motion
+
+Five presets: Clean, Quality, Simplistic, Performance, Cinema. Changing individual options shows Custom. Presets only change Atlas appearance preferences. Dashboard, Centered and Minimal layouts change the clock dashboard when recommendations are absent; movie recommendations retain the existing remote-navigation layout. Minimal intentionally hides dashboard widgets. Motion speed, focus effect, animated gradient and its speed, and contrast are configurable. Gradient motion uses a single transform/opacity layer, defaults to off, and pauses behind settings, the shortcuts drawer and when the page is hidden. Performance disables animations and movie artwork. No new dependencies or permissions. The build remains unsigned and must be signed with a suitable certificate before installing.

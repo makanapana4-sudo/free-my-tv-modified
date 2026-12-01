@@ -63,6 +63,18 @@ var Prefs = (function () {
   try { v = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
   function pick(name, fallback) { return v[name] === undefined ? fallback : v[name]; }
+  var atlasDefaults = {atlasStyle:'aurora',atlasGlass:'balanced',atlasDensity:'balanced',atlasLayout:'dashboard',atlasMotion:true,atlasSpeed:'normal',atlasFocus:'lift',atlasGradient:false,atlasGradientSpeed:'slow',atlasArtwork:true,atlasWidgets:true,atlasHints:true,atlasContrast:'normal'};
+  var atlasPresets = {
+    clean:{atlasStyle:'aurora',atlasGlass:'balanced',atlasDensity:'balanced',atlasLayout:'dashboard',atlasMotion:true,atlasSpeed:'normal',atlasFocus:'lift',atlasGradient:false,atlasGradientSpeed:'slow',atlasArtwork:true,atlasWidgets:true,atlasHints:true,atlasContrast:'normal'},
+    quality:{atlasStyle:'ocean',atlasGlass:'clear',atlasDensity:'spacious',atlasLayout:'dashboard',atlasMotion:true,atlasSpeed:'relaxed',atlasFocus:'glow',atlasGradient:true,atlasGradientSpeed:'slow',atlasArtwork:true,atlasWidgets:true,atlasHints:true,atlasContrast:'normal'},
+    simplistic:{atlasStyle:'midnight',atlasGlass:'solid',atlasDensity:'balanced',atlasLayout:'minimal',atlasMotion:true,atlasSpeed:'fast',atlasFocus:'outline',atlasGradient:false,atlasGradientSpeed:'slow',atlasArtwork:false,atlasWidgets:false,atlasHints:false,atlasContrast:'normal'},
+    performance:{atlasStyle:'midnight',atlasGlass:'solid',atlasDensity:'compact',atlasLayout:'minimal',atlasMotion:false,atlasSpeed:'fast',atlasFocus:'outline',atlasGradient:false,atlasGradientSpeed:'slow',atlasArtwork:false,atlasWidgets:false,atlasHints:true,atlasContrast:'normal'},
+    cinema:{atlasStyle:'ember',atlasGlass:'clear',atlasDensity:'spacious',atlasLayout:'centered',atlasMotion:true,atlasSpeed:'relaxed',atlasFocus:'glow',atlasGradient:true,atlasGradientSpeed:'slow',atlasArtwork:true,atlasWidgets:false,atlasHints:false,atlasContrast:'normal'}
+  };
+  function atlasChoice(key, choices) {
+    var value = pick(key, atlasDefaults[key]);
+    return choices.indexOf(value) >= 0 ? value : atlasDefaults[key];
+  }
   return {
     version: 0,
     language: function () { return pick('language', CONFIG.language || 'auto'); },
@@ -84,6 +96,27 @@ var Prefs = (function () {
     },
     atlasWidgets: function () { return pick('atlasWidgets', true) !== false; },
     atlasHints: function () { return pick('atlasHints', true) !== false; },
+    atlasLayout: function () { return atlasChoice('atlasLayout', ['dashboard','centered','minimal']); },
+    atlasSpeed: function () { return atlasChoice('atlasSpeed', ['fast','normal','relaxed']); },
+    atlasFocus: function () { return atlasChoice('atlasFocus', ['lift','glow','outline']); },
+    atlasGradient: function () { return pick('atlasGradient', false) === true; },
+    atlasGradientSpeed: function () { return atlasChoice('atlasGradientSpeed', ['slow','normal','fast']); },
+    atlasContrast: function () { return atlasChoice('atlasContrast', ['normal','high']); },
+    atlasPreset: function () {
+      for (var name in atlasPresets) {
+        var preset = atlasPresets[name], same = true;
+        for (var key in preset) if (pick(key, atlasDefaults[key]) !== preset[key]) same = false;
+        if (same) return name;
+      }
+      return 'custom';
+    },
+    setAtlasPreset: function (name) {
+      if (!Object.prototype.hasOwnProperty.call(atlasPresets, name)) return false;
+      var preset = atlasPresets[name];
+      for (var key in preset) v[key] = preset[key];
+      save(); this.version++;
+      return true;
+    },
     weather: function () { return pick('weather', true); },
     /** OK on the screensaver opens the title it shows, in its app; any other key only closes it (off by default). */
     saverWatch: function () { return pick('saverWatch', false) === true; },

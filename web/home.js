@@ -88,6 +88,17 @@
     setClass(body, 'atlas-hide-hints', !Prefs.atlasHints());
     SHELF_VISIBLE = style === 'original' ? 8 : Prefs.atlasDensity() === 'spacious' ? 6 : Prefs.atlasDensity() === 'compact' ? 9 : 8;
     setClass(body, 'atlas-styled', style !== 'original');
+    var layout = Prefs.atlasLayout(), speed = Prefs.atlasSpeed(), focus = Prefs.atlasFocus();
+    setClass(body, 'atlas-centered', layout === 'centered');
+    setClass(body, 'atlas-minimal', layout === 'minimal');
+    setClass(body, 'atlas-fast', speed === 'fast');
+    setClass(body, 'atlas-relaxed', speed === 'relaxed');
+    setClass(body, 'atlas-focus-glow', focus === 'glow');
+    setClass(body, 'atlas-focus-outline', focus === 'outline');
+    setClass(body, 'atlas-gradient-on', Prefs.atlasGradient() && Prefs.atlasMotion());
+    setClass(body, 'atlas-gradient-normal', Prefs.atlasGradientSpeed() === 'normal');
+    setClass(body, 'atlas-gradient-fast', Prefs.atlasGradientSpeed() === 'fast');
+    setClass(body, 'atlas-high-contrast', Prefs.atlasContrast() === 'high');
     setClass(body, 'atlas-reduced-motion', !Prefs.atlasMotion());
     setClass(body, 'atlas-static-background', !Prefs.atlasArtwork());
     document.title = 'Atlas TV';
@@ -512,6 +523,7 @@
     focusRows($('citypick'), st.city, st.zone === Z.CITY);
     focusRows($('keypick'), st.key, st.zone === Z.KEY);
     setClass(body, 'drawer-open', st.zone === Z.DRAWER);
+    if (CONFIG.atlas === true) setClass(body, 'atlas-overlay-open', sheetOpen() || st.zone === Z.DRAWER);
     followSoon();
   }
 
@@ -990,7 +1002,22 @@
       var appearance = atlasText('Appearance & layout', 'Utseende och layout');
       var display = atlasText('Display & motion', 'Skärm och rörelse');
       var widgets = atlasText('Widgets & content', 'Widgetar och innehåll');
+      function atlasValue(v) {
+        var words = {clean:['Clean','Ren'],quality:['Quality','Kvalitet'],simplistic:['Simplistic','Enkel'],performance:['Performance','Prestanda'],cinema:['Cinema','Bio'],custom:['Custom','Anpassad'],dashboard:['Dashboard','Översikt'],centered:['Centered','Centrerad'],minimal:['Minimal','Minimal'],fast:['Fast','Snabb'],normal:['Normal','Normal'],relaxed:['Relaxed','Lugn'],slow:['Slow','Långsam'],lift:['Lift','Lyft'],glow:['Glow','Glöd'],outline:['Outline','Kontur'],high:['High','Hög']};
+        return words[v] ? atlasText(words[v][0], words[v][1]) : v;
+      }
+      function atlasOption(en, sv, key, values, current, group) {
+        return {label:atlasText(en,sv),value:atlasValue(current),atlasGroup:group,
+          step:function(d){cycle(key,values,current,d);refreshAtlas();}};
+      }
       var additions = [
+        {label: atlasText('Visual preset','Visuell förinställning'), value: atlasValue(Prefs.atlasPreset()), atlasGroup: appearance,
+          step: function(d) {
+            var names = ['clean','quality','simplistic','performance','cinema'], index = names.indexOf(Prefs.atlasPreset());
+            Prefs.setAtlasPreset(names[index < 0 ? (d < 0 ? names.length - 1 : 0) : (index + (d || 1) + names.length) % names.length]);
+            refreshAtlas();
+          }},
+        atlasOption('Home layout','Startlayout','atlasLayout',['dashboard','centered','minimal'],Prefs.atlasLayout(),appearance),
         {label: atlasText('Appearance', 'Utseende'), value: style.charAt(0).toUpperCase() + style.slice(1), atlasGroup: appearance,
           step: function (d) { cycle('atlasStyle', ['aurora', 'ocean', 'midnight', 'ember', 'original'], style, d); refreshAtlas(); }},
         {label: atlasText('Glass finish', 'Glaseffekt'), value: glass === 'clear' ? atlasText('Clear', 'Klar') : glass === 'solid' ? atlasText('Solid', 'Solid') : atlasText('Balanced', 'Balanserad'), atlasGroup: appearance,
@@ -999,6 +1026,12 @@
           step: function (d) { cycle('atlasDensity', ['balanced', 'spacious', 'compact'], density, d); refreshAtlas(); }},
         {label: atlasText('Animations', 'Animationer'), toggle: Prefs.atlasMotion(), atlasGroup: display,
           step: function () { Prefs.set('atlasMotion', !Prefs.atlasMotion()); refreshAtlas(); }},
+        atlasOption('Animation speed','Animationshastighet','atlasSpeed',['fast','normal','relaxed'],Prefs.atlasSpeed(),display),
+        atlasOption('Focus effect','Markering','atlasFocus',['lift','glow','outline'],Prefs.atlasFocus(),display),
+        {label:atlasText('Animated gradient','Animerad gradient'),toggle:Prefs.atlasGradient(),atlasGroup:display,
+          step:function(){Prefs.set('atlasGradient',!Prefs.atlasGradient());refreshAtlas();}},
+        atlasOption('Gradient speed','Gradienthastighet','atlasGradientSpeed',['slow','normal','fast'],Prefs.atlasGradientSpeed(),display),
+        atlasOption('Contrast','Kontrast','atlasContrast',['normal','high'],Prefs.atlasContrast(),appearance),
         {label: atlasText('Movie artwork background', 'Filmbilder som bakgrund'), toggle: Prefs.atlasArtwork(), atlasGroup: display,
           step: function () { Prefs.set('atlasArtwork', !Prefs.atlasArtwork()); refreshAtlas(); }},
         {label: atlasText('Dashboard widgets', 'Widgetar på startsidan'), toggle: Prefs.atlasWidgets(), atlasGroup: widgets,
@@ -1008,8 +1041,7 @@
         {label: atlasText('Reset Atlas appearance', 'Återställ Atlas utseende'), value: '›', atlasGroup: appearance,
           step: function (d) {
             if (d < 0) return;
-            Prefs.set('atlasStyle', 'aurora'); Prefs.set('atlasGlass', 'balanced'); Prefs.set('atlasDensity', 'balanced');
-            Prefs.set('atlasMotion', true); Prefs.set('atlasArtwork', true); Prefs.set('atlasWidgets', true); Prefs.set('atlasHints', true);
+            Prefs.setAtlasPreset('clean');
             refreshAtlas();
           }}
       ];
@@ -1077,7 +1109,7 @@
     if (CONFIG.atlas === true) {
       var section = el('div', 'atlas-settings-header', box);
       el('span', 'atlas-section-current', section);
-      el('span', 'atlas-settings-version', section, 'ATLAS / 1.1');
+      el('span', 'atlas-settings-version', section, 'ATLAS / 1.2');
     }
     var list = el('div', 'list', box), holder = el('div', 'rows', list);
     rowsNow = settingRows();
@@ -2087,6 +2119,7 @@
     // relaunch) shows the home screen, never a screensaver that started while the app was out of sight.
     hideSaver();
     hideAmbient();
+    if (CONFIG.atlas === true) setClass(body, 'atlas-hidden', !!document.hidden);
     if (document.hidden) return;
     idleAt = Date.now();
     TV.noteChannel();   // back from the viewer: the antenna channel it played, for Live TV

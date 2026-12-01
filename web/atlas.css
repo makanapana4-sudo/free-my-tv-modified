@@ -90,3 +90,48 @@
 .atlas-ember .toggle.on { background: #d29a9e; }
 .atlas-styled #apps h2 { font-size: 52px; letter-spacing: -.035em; }
 .atlas-reduced-motion #stage, .atlas-reduced-motion #stage * { -webkit-transition: none !important; transition: none !important; -webkit-animation: none !important; animation: none !important; }
+
+#sky .atlas-gradient { display:none; }
+.atlas-styled.atlas-gradient-on #sky .atlas-gradient {
+  display:block; position:absolute; left:-10%; top:-12%; width:120%; height:124%;
+  background:radial-gradient(ellipse at 24% 26%,rgba(107,177,247,.38),transparent 48%),radial-gradient(ellipse at 76% 75%,rgba(172,113,216,.34),transparent 47%);
+  opacity:.65; pointer-events:none; -webkit-animation:atlas-drift 28s ease-in-out infinite alternate; animation:atlas-drift 28s ease-in-out infinite alternate;
+}
+.atlas-ocean.atlas-gradient-on #sky .atlas-gradient { background:radial-gradient(ellipse at 25% 30%,rgba(72,200,189,.40),transparent 48%),radial-gradient(ellipse at 76% 75%,rgba(81,125,216,.30),transparent 47%); }
+.atlas-ember.atlas-gradient-on #sky .atlas-gradient { background:radial-gradient(ellipse at 25% 30%,rgba(236,156,104,.34),transparent 48%),radial-gradient(ellipse at 76% 75%,rgba(202,105,164,.34),transparent 47%); }
+.atlas-midnight.atlas-gradient-on #sky .atlas-gradient { background:radial-gradient(ellipse at 25% 30%,rgba(117,149,201,.24),transparent 48%),radial-gradient(ellipse at 76% 75%,rgba(85,104,151,.24),transparent 47%); }
+.atlas-gradient-normal.atlas-gradient-on #sky .atlas-gradient { -webkit-animation-duration:18s;animation-duration:18s; }
+.atlas-gradient-fast.atlas-gradient-on #sky .atlas-gradient { -webkit-animation-duration:10s;animation-duration:10s; }
+.atlas-overlay-open #sky .atlas-gradient,.atlas-hidden #sky .atlas-gradient { -webkit-animation-play-state:paused!important;animation-play-state:paused!important; }
+@-webkit-keyframes atlas-drift { from { -webkit-transform:translate(-3%,-2%);opacity:.46; } to { -webkit-transform:translate(4%,3%);opacity:.80; } }
+@keyframes atlas-drift { from { transform:translate(-3%,-2%);opacity:.46; } to { transform:translate(4%,3%);opacity:.80; } }
+.atlas-styled.no-picks.atlas-centered #clock { left:80px;right:80px;width:1760px;height:460px;text-align:center;padding-top:100px; }
+.atlas-styled.no-picks.atlas-centered #atlas-greeting { left:80px;right:80px;text-align:center; }
+.atlas-styled.no-picks.atlas-centered #atlas-widgets { display:none; }
+.atlas-styled.no-picks.atlas-centered:not(.atlas-hide-widgets) #clock { height:290px;top:230px;padding:48px 40px 20px;font-size:126px; }
+.atlas-styled.no-picks.atlas-centered:not(.atlas-hide-widgets) #clock .date { margin-top:14px;font-size:29px; }
+.atlas-styled.no-picks.atlas-centered:not(.atlas-hide-widgets) #atlas-greeting { top:237px;font-size:22px; }
+.atlas-styled.no-picks.atlas-centered:not(.atlas-hide-widgets) #atlas-widgets { display:block;left:80px;right:80px;top:540px;width:1760px;height:178px; }
+.atlas-centered .atlas-weather { width:48%;height:178px;padding:18px 30px; }
+.atlas-centered .atlas-library { left:51%;width:49%;height:178px;top:0;padding:24px 36px; }
+.atlas-centered #atlas-temperature { font-size:55px;margin-top:3px; }
+.atlas-centered #atlas-condition { font-size:23px;margin-top:1px; }
+.atlas-centered #atlas-weather-range { font-size:18px;margin-top:3px; }
+.atlas-centered #atlas-weather-icon { top:42px; }
+.atlas-centered #atlas-weather-icon .sym { width:82px;height:82px; }
+.atlas-centered.atlas-no-weather .atlas-library { left:0;width:100%;height:178px; }
+.atlas-styled.no-picks.atlas-minimal #clock { left:80px;right:80px;width:1760px;height:460px;text-align:center;padding-top:100px;background:none;box-shadow:none; }
+.atlas-styled.no-picks.atlas-minimal #atlas-greeting { left:80px;right:80px;text-align:center; }
+.atlas-styled.no-picks.atlas-minimal #atlas-widgets { display:none; }
+.atlas-styled.atlas-minimal #platter { background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.20); }
+.atlas-styled:not(.night).atlas-minimal #platter { background:rgba(255,255,255,.54); }
+.atlas-styled.atlas-focus-glow .tile.focus { box-shadow:0 12px 36px rgba(0,0,0,.36),0 0 24px rgba(145,193,255,.65); }
+.atlas-styled.atlas-focus-glow .tile.focus::after { box-shadow:inset 0 0 0 3px #e6f4ff; }
+.atlas-styled.atlas-focus-outline .tile.focus,.atlas-styled.atlas-focus-outline .round.focus,.atlas-styled.atlas-focus-outline .card.focus,.atlas-styled.atlas-focus-outline .key.focus,.atlas-styled.atlas-focus-outline .cell.focus .face { -webkit-transform:none;transform:none; }
+.atlas-styled.atlas-focus-outline .card.focus .img,.atlas-styled.atlas-focus-outline .key.focus { outline:3px solid #fff;outline-offset:-3px; }
+.atlas-fast .tile,.atlas-fast .round,.atlas-fast .tab,.atlas-fast .card,.atlas-fast .key,.atlas-fast .cell .face,.atlas-fast #tiles,.atlas-fast #cards,.atlas-fast #home,.atlas-fast #drawer,.atlas-fast .sheet,.atlas-fast .box .rows { -webkit-transition-duration:.12s;transition-duration:.12s; }
+.atlas-relaxed .tile,.atlas-relaxed .round,.atlas-relaxed .tab,.atlas-relaxed .card,.atlas-relaxed .key,.atlas-relaxed .cell .face,.atlas-relaxed #tiles,.atlas-relaxed #cards,.atlas-relaxed #home,.atlas-relaxed #drawer,.atlas-relaxed .sheet,.atlas-relaxed .box .rows { -webkit-transition-duration:.38s;transition-duration:.38s; }
+.atlas-styled.atlas-high-contrast #atlas-greeting,.atlas-styled.atlas-high-contrast #atlas-footer,.atlas-styled.atlas-high-contrast .atlas-kicker,.atlas-styled.atlas-high-contrast #atlas-dock-status,.atlas-styled.atlas-high-contrast #atlas-library-hint,.atlas-styled.atlas-high-contrast #atlas-weather-range { opacity:1; }
+.atlas-styled.atlas-high-contrast.night #clock .date { color:#f4f6ff; }
+.atlas-styled.atlas-high-contrast:not(.night) #clock .date { color:#27354d; }
+.atlas-styled.atlas-high-contrast .box .row.focus { box-shadow:inset 0 0 0 3px #f4f6ff; }
