@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=1920, height=1080">
 <title>Free My TV</title>
 <link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="atlas.css">
 </head>
 <body>
 <script>
@@ -22,6 +23,7 @@
     <div class="grad night"></div>
     <canvas id="bgA" width="48" height="27"></canvas>
     <canvas id="bgB" width="48" height="27"></canvas>
+    <div class="atlas-gradient"></div>
     <div class="veil"></div>
     <div class="lift"></div>
   </div>
@@ -33,6 +35,23 @@
       <div id="buttons"></div>
       <div id="cards"></div>
       <div id="clock"><span class="time"></span><span class="date"></span></div>
+      <div id="atlas-greeting" aria-hidden="true"></div>
+      <div id="atlas-widgets" aria-hidden="true">
+        <div class="atlas-widget atlas-weather">
+          <div class="atlas-kicker" id="atlas-weather-city"></div>
+          <div id="atlas-weather-icon"></div>
+          <div id="atlas-temperature"></div>
+          <div id="atlas-condition"></div>
+          <div id="atlas-weather-range"></div>
+        </div>
+        <div class="atlas-widget atlas-library">
+          <div class="atlas-kicker" id="atlas-library-label"></div>
+          <div id="atlas-app-count"></div>
+          <div id="atlas-library-hint"></div>
+        </div>
+      </div>
+      <div id="atlas-dock-heading" aria-hidden="true"><span id="atlas-dock-title"></span><span id="atlas-dock-status"></span></div>
+      <div id="atlas-footer" aria-hidden="true"></div>
     </div>
     <div id="platter"></div>
     <div id="tiles"></div>
